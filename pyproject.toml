@@ -1,0 +1,21 @@
+[project]
+name = "rps-eeg"
+version = "0.1.0"
+description = "Reconstruction of Moerel et al. (2025): Neural decoding of competitive decision-making in Rock-Paper-Scissors"
+requires-python = ">=3.10"
+dependencies = [
+    "mne",
+    "numpy",
+    "pandas",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+notebook = ["ipykernel", "jupyter"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

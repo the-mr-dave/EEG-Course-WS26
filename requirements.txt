@@ -1,0 +1,6 @@
+# Install the project package (src/rps_eeg) in editable mode plus notebook tools:
+#   pip install -r requirements.txt
+-e .[notebook]
+
+# Download tool for the dataset
+openneuro-py

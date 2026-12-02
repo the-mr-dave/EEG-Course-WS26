@@ -1,0 +1,28 @@
+# Data (raw BIDS dataset + derivatives) - never commit
+data/
+*.bdf
+*.fif
+*.mat
+*.npy
+*.npz
+
+# Python environments
+eeg-env/
+.venv/
+venv/
+
+# Python build / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
