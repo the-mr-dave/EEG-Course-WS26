@@ -1,5 +1,7 @@
-# Data (raw BIDS dataset + derivatives) - never commit
-data/
+# Data (raw BIDS dataset + derivatives) - never commit.
+# The folder itself stays in the repo via data/README.md.
+data/*
+!data/README.md
 *.bdf
 *.fif
 *.mat

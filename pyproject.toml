@@ -2,7 +2,7 @@
 name = "rps-eeg"
 version = "0.1.0"
 description = "Reconstruction of Moerel et al. (2025): Neural decoding of competitive decision-making in Rock-Paper-Scissors"
-requires-python = ">=3.10"
+requires-python = ">=3.14,<3.15"
 dependencies = [
     "mne",
     "numpy",
@@ -10,8 +10,13 @@ dependencies = [
     "matplotlib",
 ]
 
-[project.optional-dependencies]
-notebook = ["ipykernel", "jupyter"]
+[dependency-groups]
+# Installed automatically by `uv sync`
+dev = [
+    "ipykernel",
+    "jupyter",
+    "openneuro-py",
+]
 
 [build-system]
 requires = ["setuptools>=61"]
