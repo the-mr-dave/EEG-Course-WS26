@@ -8,6 +8,7 @@ dependencies = [
     "numpy",
     "pandas",
     "matplotlib",
+    "pyprep>=0.10.0",
 ]
 
 [dependency-groups]

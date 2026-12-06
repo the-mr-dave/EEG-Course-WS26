@@ -20,3 +20,5 @@ Planned:
 | `04_stats.py` | group statistics |
 
 No plotting here - figures belong in `notebooks/`.
+
+For subject 01: run 01_preprocess_sub_01.py should be expanded for all subject later on. 
