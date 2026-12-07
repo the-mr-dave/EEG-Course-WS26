@@ -9,6 +9,10 @@ dependencies = [
     "pandas",
     "matplotlib",
     "pyprep>=0.10.0",
+    "pyzaplineplus>=0.1.0",
+    "mne-icalabel>=0.10.0",
+    "onnxruntime>=1.32.0",
+    "python-picard>=0.8.3",
 ]
 
 [dependency-groups]
@@ -16,6 +20,7 @@ dependencies = [
 dev = [
     "ipykernel",
     "jupyter",
+    "nbstripout>=0.9.2",
     "openneuro-py",
 ]
 

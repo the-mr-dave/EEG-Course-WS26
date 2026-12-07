@@ -18,7 +18,6 @@ DATA_ROOT = Path(os.environ.get("RPS_DATA_DIR", ROOT / "data"))
 BIDS_DIR = DATA_ROOT / "ds006761"
 DERIV_DIR = DATA_ROOT / "derivatives"
 FIG_DIR = ROOT / "figures"
-RESULTS_DIR = ROOT / "results"
 
 # Pairs in the dataset (10, 23 and 24 were excluded by the authors)
 PAIR_IDS = [*range(1, 10), *range(11, 23), *range(25, 35)]
@@ -43,14 +42,39 @@ def participants_file() -> Path:
     return BIDS_DIR / "participants.tsv"
 
 def deriv_dir(pair: int) -> Path:
+    """Folder for the preprocessing outputs of one pair."""
     return DERIV_DIR / "preprocessing" / sub_label(pair)
 
 
+def _player_stem(pair: int, player: int) -> str:
+    return f"{sub_label(pair)}_player-{player}"
+
+
 def preproc_file(pair: int, player: int) -> Path:
-    return deriv_dir(pair) / f"{sub_label(pair)}_player-{player}_preproc-raw.fif"
+    """Preprocessed continuous data (256 Hz)."""
+    return deriv_dir(pair) / f"{_player_stem(pair, player)}_preproc-raw.fif"
 
-def report_file(pair: int) -> Path:
-    return deriv_dir(pair) / f"{sub_label(pair)}_report.html"
 
-def bad_channels_file(pair: int, player: int) -> Path:
-    return RESULTS_DIR / "bad_channels" / f"{sub_label(pair)}_player-{player}.json"
+def log_file(pair: int, player: int) -> Path:
+    """JSON log: bad channels, Zapline summary, config, versions, runtime."""
+    return deriv_dir(pair) / f"{_player_stem(pair, player)}_preproc-log.json"
+
+
+def report_file(pair: int, player: int) -> Path:
+    """HTML report with the plots of each preprocessing step."""
+    return deriv_dir(pair) / f"{_player_stem(pair, player)}_report.html"
+
+
+def ica_file(pair: int, player: int) -> Path:
+    """Fitted ICA incl. the components marked for removal (step 02)."""
+    return deriv_dir(pair) / f"{_player_stem(pair, player)}_ica.fif"
+
+
+def ica_log_file(pair: int, player: int) -> Path:
+    """JSON log of the ICA step: ICLabel results, removed components."""
+    return deriv_dir(pair) / f"{_player_stem(pair, player)}_ica-log.json"
+
+
+def ica_report_file(pair: int, player: int) -> Path:
+    """HTML report of the ICA step."""
+    return deriv_dir(pair) / f"{_player_stem(pair, player)}_ica-report.html"

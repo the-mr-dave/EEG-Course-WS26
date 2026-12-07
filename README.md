@@ -17,6 +17,12 @@ pip install uv
 uv sync                 # creates .venv with Python 3.14 + all packages from uv.lock
 ```
 
+Once after cloning, strip notebook outputs automatically on commit (keeps local paths and large images out of the repo):
+
+```powershell
+uv run nbstripout --install
+```
+
 In VS Code select `.venv` as interpreter / notebook kernel.
 Run scripts with `uv run python scripts/<script>.py`.
 Add packages with `uv add <package>` (updates `pyproject.toml` and `uv.lock` - commit both).
@@ -57,9 +63,11 @@ src/rps_eeg (functions)  ->  scripts/0X_*.py (run on all players)  ->  data/deri
 
 Modules in `src/rps_eeg/`:
 
+- `config.py` - all parameters of the pipeline
 - `paths.py` - all file paths and the list of pairs
 - `loading.py` - load a pair, select a player, add phase annotations
-- `preprocessing.py` - Zapline, bad channels, ICA
+- `preprocessing.py` - step 01: bad channels, resampling, Zapline, log and report
+- `ica.py` - step 02: average reference, ICA, ICLabel; `load_cleaned()` for later steps
 - `decoding.py` - decoding
 - `stats.py` - statistics
 

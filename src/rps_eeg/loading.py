@@ -3,7 +3,7 @@ import mne
 import numpy as np
 import pandas as pd
 
-from . import paths
+from . import config, paths
 
 # IMPORTANT: player numbering in the EEG file is swapped relative to the
 # behavioural data (events.tsv) and participants.tsv.
@@ -57,6 +57,42 @@ def add_phase_annotations(raw: mne.io.Raw, events: pd.DataFrame) -> mne.io.Raw:
     raw.set_annotations(
         mne.Annotations(np.concatenate(onsets), np.concatenate(durations), labels)
     )
+    return raw
+
+
+def add_pause_annotations(
+    raw: mne.io.Raw,
+    events: pd.DataFrame,
+    min_gap: float = config.PAUSE_MIN_GAP,
+    game_duration: float = config.GAME_DURATION,
+) -> mne.io.Raw:
+    """Mark the time without games as ``BAD_pause`` (in place).
+
+        Marks the time before the first game, the pauses between the blocks
+        (gap between two game onsets > ``min_gap``) and the time after the last
+        game. MNE skips ``BAD_`` segments by default, e.g. in ``compute_psd``
+        and when fitting an ICA. The data are not changed.
+
+        Args:
+            raw: Raw data with the same time axis as ``events.tsv``.
+            events: One row per game (``load_events``).
+            min_gap: Minimum gap in seconds between two game onsets that
+                counts as a pause.
+            game_duration: Length of one game in seconds.
+
+        Returns:
+            The same ``raw`` object.
+        """
+    onsets = np.sort(events["onset"].to_numpy())
+    ends = onsets + game_duration
+    pauses = [(0.0, onsets[0])]
+    gaps = np.flatnonzero(np.diff(onsets) > min_gap)
+    pauses += [(ends[i], onsets[i + 1]) for i in gaps]
+    pauses.append((ends[-1], raw.times[-1]))
+
+    for start, stop in pauses:
+        if stop > start:
+            raw.annotations.append(start, stop - start, "BAD_pause")
     return raw
 
 
