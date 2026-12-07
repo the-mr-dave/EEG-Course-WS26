@@ -14,7 +14,7 @@ import json
 import subprocess
 import time
 from datetime import datetime
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 
 import mne
 import numpy as np
@@ -269,6 +269,14 @@ def _git_commit() -> str | None:
         return None
 
 
+def _version(package: str) -> str | None:
+    """Installed version of a package, None if it is not installed."""
+    try:
+        return version(package)
+    except PackageNotFoundError:
+        return None
+
+
 def config_values() -> dict:
     """All values from config.py (upper-case names)."""
     return {
@@ -287,7 +295,7 @@ def write_log(pair: int, player: int, log: dict, path=None) -> None:
         **log,
         "config": config_values(),
         "versions": {
-            pkg: version(pkg)
+            pkg: _version(pkg)
             for pkg in ("mne", "pyprep", "pyzaplineplus", "mne-icalabel", "python-picard", "numpy")
         },
         "git_commit": _git_commit(),
