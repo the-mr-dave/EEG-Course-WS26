@@ -78,3 +78,18 @@ def ica_log_file(pair: int, player: int) -> Path:
 def ica_report_file(pair: int, player: int) -> Path:
     """HTML report of the ICA step."""
     return deriv_dir(pair) / f"{_player_stem(pair, player)}_ica-report.html"
+
+
+def features_file(pair: int, player: int) -> Path:
+    """Binned data for decoding (step 03): X, baseline values, bin times."""
+    return deriv_dir(pair) / f"{_player_stem(pair, player)}_features.npz"
+
+
+def labels_file(pair: int, player: int) -> Path:
+    """One row per trial of the features file: choices, outcome, previous game."""
+    return deriv_dir(pair) / f"{_player_stem(pair, player)}_labels.tsv"
+
+
+def epoch_log_file(pair: int, player: int) -> Path:
+    """JSON log of the epoching step."""
+    return deriv_dir(pair) / f"{_player_stem(pair, player)}_epoch-log.json"

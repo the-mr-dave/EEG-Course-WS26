@@ -5,7 +5,7 @@ Steps per player, in this order (see pipeline table):
 2. resampling 2048 -> 256 Hz (same order as the authors: after interpolation)
 3. line noise removal (Zapline-plus, 50 + 100 Hz)
 4. average reference + artefact removal (ICA) - see ica.py (step 02)
-5. epoching, binning, baseline handling        - planned
+5. epoching, binning, baseline values         - see epoching.py (step 03)
 
 All parameters come from ``config.py``. Every run writes a JSON log per player
 (``paths.log_file``) and an HTML report (``paths.report_file``).

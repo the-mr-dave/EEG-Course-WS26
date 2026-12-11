@@ -68,6 +68,7 @@ Modules in `src/rps_eeg/`:
 - `loading.py` - load a pair, select a player, add phase annotations
 - `preprocessing.py` - step 01: bad channels, resampling, Zapline, log and report
 - `ica.py` - step 02: average reference, ICA, ICLabel; `load_cleaned()` for later steps
+- `epoching.py` - step 03: epochs, labels, time bins, baseline values; `load_features()` for decoding
 - `decoding.py` - decoding
 - `stats.py` - statistics
 

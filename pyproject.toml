@@ -13,6 +13,7 @@ dependencies = [
     "mne-icalabel>=0.10.0",
     "onnxruntime>=1.32.0",
     "python-picard>=0.8.3",
+    "scikit-learn>=1.9.1",
 ]
 
 [dependency-groups]

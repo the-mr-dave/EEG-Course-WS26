@@ -15,6 +15,7 @@ from rps_eeg.loading import load_pair_raw, pick_player
 | `loading.py` | load a pair, select a player (channels are swapped, see main README), phase annotations |
 | `preprocessing.py` | step 01: bad channels, resampling, Zapline, log and report |
 | `ica.py` | step 02: average reference, ICA, ICLabel; `load_cleaned()` for the next steps |
+| `epoching.py` | step 03: epochs, labels, time bins, baseline values; `load_features()` for decoding |
 | `decoding.py` | decoding |
 | `stats.py` | statistics |
 

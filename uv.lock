@@ -1953,6 +1953,7 @@ dependencies = [
     { name = "pyprep" },
     { name = "python-picard" },
     { name = "pyzaplineplus" },
+    { name = "scikit-learn" },
 ]
 
 [package.dev-dependencies]
@@ -1974,6 +1975,7 @@ requires-dist = [
     { name = "pyprep", specifier = ">=0.10.0" },
     { name = "python-picard", specifier = ">=0.8.3" },
     { name = "pyzaplineplus", specifier = ">=0.1.0" },
+    { name = "scikit-learn", specifier = ">=1.9.1" },
 ]
 
 [package.metadata.requires-dev]
